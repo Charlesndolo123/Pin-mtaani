@@ -2,48 +2,47 @@
 "use client";
 
 import { useState } from "react";
+import type { FormEvent } from "react";
 import {
   MapPin,
-  MapPinned,
-  Building2,
-  BriefcaseBusiness,
-  TrendingUp,
-  Check,
+  Search,
+  CheckCircle2,
   ArrowRight,
   Menu,
   X,
   MessageCircle,
-  Phone,
   ShieldCheck,
-  Clock,
+  TrendingUp,
   ChevronDown,
+  ChevronUp,
+  Phone,
+  Globe,
+  Clock,
+  Zap,
   Navigation,
+  Building2,
 } from "lucide-react";
 
-const WHATSAPP = "254715024923";
+const WHATSAPP_NUMBER = "254715024923";
 
 const packages = [
   {
-    id: "apartment",
     name: "Apartment & Estate Pin",
     price: "KES 2,500",
-    frequency: "One-Off",
-    icon: MapPinned,
-    description: "Make your apartment entrance easy to find.",
+    period: "One-Off",
+    description: "Accurate location pinning for apartments and residential estates.",
     features: [
-      "Exact main gate / entrance pin placement",
+      "Exact main gate and entrance pin placement",
       "Access road and junction mapping",
       "Clear exterior and gate photos uploaded",
       "Ideal for apartments, courts and gated estates",
     ],
   },
   {
-    id: "business",
     name: "Business & Office Boost",
     price: "KES 4,500",
-    frequency: "One-Off",
-    icon: Building2,
-    description: "Give your business a stronger presence on Google.",
+    period: "One-Off",
+    description: "A professional Google Business Profile for eligible businesses.",
     popular: true,
     features: [
       "Google Business Profile setup and verification support",
@@ -53,17 +52,15 @@ const packages = [
     ],
   },
   {
-    id: "monthly",
     name: "Monthly Visibility Care",
     price: "KES 3,000",
-    frequency: "Per month",
-    icon: TrendingUp,
-    description: "Keep your online business presence updated.",
+    period: "Per Month",
+    description: "Ongoing support to keep your business profile updated.",
     features: [
       "Weekly photo and offer updates",
       "Customer review management and professional replies",
-      "Local search ranking monitoring",
-      "Google Maps accuracy monitoring",
+      "Local search visibility monitoring",
+      "Map accuracy monitoring",
     ],
   },
 ];
@@ -72,599 +69,832 @@ const faqs = [
   {
     question: "Can residential apartments have a Google Maps pin?",
     answer:
-      "Yes. Purely residential apartments can be added as mapped places or landmarks with accurate entrance pins and access roads, helping delivery riders and visitors find the correct gate. Properties with an on-site management or leasing office, or eligible ground-floor shops, may qualify for a full Google Business Profile, subject to Google's guidelines.",
+      "Yes. Purely residential apartments can be added as mapped places or landmarks with accurate gate pins and access roads to help riders and visitors find the entrance. Properties with an on-site management or leasing office, or eligible ground-floor shops, may qualify for a full Google Business Profile.",
   },
   {
     question: "How long does it take for the pin or profile to go live?",
     answer:
-      "Map pin work typically takes 24–72 hours. Full Google Business Profile verification can take approximately 3–7 days, depending on Google's review and verification process. These are estimates, not guaranteed timelines.",
+      "Map pins typically take 24–72 hours. Full Google Business Profile verification may take 3–7 days, depending on Google's review and verification process. These are typical estimates, not guaranteed timelines.",
   },
   {
     question: "Do I need a website to appear on Google Maps?",
     answer:
-      "No. You do not need a website to appear on Google Maps. However, if you already have a website, we can help connect it to your eligible Google Business Profile.",
+      "No. A website is not required to appear on Google Maps. However, if you have a website, we can help connect it to your eligible business profile.",
   },
   {
     question: "Which areas do you cover?",
     answer:
-      "We offer on-site visits across Ruiru, Kamakis, Kahawa Sukari, Thika Road, Kiambu and Nairobi. Remote support is also available across Kenya, depending on the service required.",
+      "We offer on-site visits across Ruiru, Kamakis, Kahawa Sukari, Thika Road, Kiambu and Nairobi. Remote verification support is also available countrywide across Kenya.",
   },
 ];
 
+const whatsappMessage =
+  "Habari Pin Mtaani! I would like to get my apartment or business pinned on Google Maps.";
+
+type BookingForm = {
+  name: string;
+  phone: string;
+  business: string;
+  location: string;
+};
+
 export default function Home() {
-  const [mobileMenu, setMobileMenu] = useState(false);
-  const [selectedPackage, setSelectedPackage] = useState("apartment");
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [selectedPackage, setSelectedPackage] = useState(
+    packages[1].name
+  );
 
-  const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({
-      behavior: "smooth",
-    });
-    setMobileMenu(false);
-  };
+  const [form, setForm] = useState<BookingForm>({
+    name: "",
+    phone: "",
+    business: "",
+    location: "",
+  });
 
-  const selectPackage = (id: string) => {
-    setSelectedPackage(id);
-    scrollTo("book");
-  };
-
-  const submitBooking = (event: React.FormEvent<HTMLFormElement>) => {
+  function submitBooking(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    const form = event.currentTarget;
-    const data = new FormData(form);
-
-    const name = String(data.get("name") ?? "");
-    const phone = String(data.get("phone") ?? "");
-    const property = String(data.get("property") ?? "");
-    const area = String(data.get("area") ?? "");
-    const packageId = String(data.get("package") ?? "");
-
-    const chosenPackage = packages.find(
-      (item) => item.id === packageId
-    );
-
     const message = [
-      "HABARI PIN MTAANI!",
+      "Hello Pin Mtaani!",
       "",
       "I would like to book your Google Maps pinning service.",
       "",
-      `Name: ${name}`,
-      `Phone: ${phone}`,
-      `Apartment / Business: ${property}`,
-      `Estate / Area: ${area}`,
-      `Selected Package: ${chosenPackage?.name ?? packageId}`,
-      `Price: ${chosenPackage?.price ?? "To be confirmed"}`,
+      `Name: ${form.name}`,
+      `Phone: ${form.phone}`,
+      `Apartment / Business: ${form.business}`,
+      `Estate / Area: ${form.location}`,
+      `Selected Package: ${selectedPackage}`,
       "",
-      "Please guide me through the next steps.",
+      "Please guide me on the next steps.",
     ].join("\n");
 
-    const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
     window.open(url, "_blank", "noopener,noreferrer");
-  };
+  }
+
+  function scrollToBooking(packageName?: string) {
+    if (packageName) {
+      setSelectedPackage(packageName);
+    }
+
+    document.getElementById("book")?.scrollIntoView({
+      behavior: "smooth",
+    });
+  }
 
   return (
-    <main>
+    <main className="min-h-screen overflow-x-hidden bg-white text-slate-900">
+
       {/* NAVIGATION */}
-      <header className="site-header">
-        <div className="container nav-container">
-          <a href="#" className="brand">
-            <span className="brand-icon">
-              <MapPin size={27} fill="currentColor" />
+
+      <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
+
+          <a href="#home" className="flex items-center gap-2">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-600 text-white">
+              <MapPin size={27} />
             </span>
-            <span className="brand-text">
-              <strong>Pin Mtaani</strong>
-              <small>pinmtaani.co.ke</small>
+
+            <span>
+              <span className="block text-xl font-extrabold tracking-tight">
+                Pin Mtaani
+              </span>
+              <span className="text-xs text-slate-500">
+                pinmtaani.co.ke
+              </span>
             </span>
           </a>
 
-          <nav className={`desktop-nav ${mobileMenu ? "mobile-open" : ""}`}>
-            <a href="#services" onClick={() => setMobileMenu(false)}>Services</a>
-            <a href="#proof" onClick={() => setMobileMenu(false)}>Proof</a>
-            <a href="#how-it-works" onClick={() => setMobileMenu(false)}>How It Works</a>
-            <a href="#faq" onClick={() => setMobileMenu(false)}>FAQ</a>
+          <nav className="hidden items-center gap-7 text-sm font-semibold md:flex">
+            <a href="#services" className="hover:text-emerald-600">Services</a>
+            <a href="#proof" className="hover:text-emerald-600">Proof</a>
+            <a href="#how-it-works" className="hover:text-emerald-600">How It Works</a>
+            <a href="#faq" className="hover:text-emerald-600">FAQ</a>
           </nav>
 
-          <div className="nav-actions">
-            <button
-              className="button button-primary nav-book"
-              onClick={() => scrollTo("book")}
-            >
-              Book Pin <ArrowRight size={16} />
-            </button>
+          <button
+            onClick={() => scrollToBooking()}
+            className="hidden rounded-full bg-emerald-600 px-6 py-3 text-sm font-bold text-white transition hover:bg-emerald-700 md:block"
+          >
+            Book Pin
+          </button>
+
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="rounded-lg border border-slate-200 p-2 md:hidden"
+            aria-label="Toggle navigation"
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? <X /> : <Menu />}
+          </button>
+        </div>
+
+        {menuOpen && (
+          <div className="space-y-4 border-t bg-white px-6 py-5 md:hidden">
+            {[
+              ["Services", "#services"],
+              ["Proof", "#proof"],
+              ["How It Works", "#how-it-works"],
+              ["FAQ", "#faq"],
+            ].map(([label, href]) => (
+              <a
+                key={href}
+                href={href}
+                onClick={() => setMenuOpen(false)}
+                className="block font-semibold"
+              >
+                {label}
+              </a>
+            ))}
 
             <button
-              className="menu-toggle"
-              aria-label="Toggle navigation menu"
-              aria-expanded={mobileMenu}
-              onClick={() => setMobileMenu(!mobileMenu)}
+              onClick={() => {
+                setMenuOpen(false);
+                scrollToBooking();
+              }}
+              className="w-full rounded-full bg-emerald-600 py-3 font-bold text-white"
             >
-              {mobileMenu ? <X /> : <Menu />}
+              Book Pin
             </button>
           </div>
-        </div>
+        )}
       </header>
 
       {/* HERO */}
-      <section className="hero-section">
-        <div className="container hero-grid">
-          <div className="hero-content">
-            <div className="location-badge">
-              <MapPin size={15} />
+
+      <section id="home" className="bg-slate-50">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 md:grid-cols-2 md:py-24">
+
+          <div>
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-100 bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-800">
+              <MapPin size={16} />
               Serving Ruiru, Nairobi & Kiambu
             </div>
 
-            <h1>
+            <h1 className="text-4xl font-black leading-tight tracking-tight text-slate-900 md:text-6xl">
               Get Your Apartment or Business on{" "}
-              <span>Google Maps</span>
+              <span className="text-emerald-600">Google Maps.</span>
             </h1>
 
-            <p className="hero-description">
-              Accurate gate pinning & local SEO so delivery riders,
-              taxis, and clients find your exact doorstep without
-              getting lost.
+            <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
+              Accurate gate pinning and local SEO so delivery riders,
+              taxis and clients find your exact doorstep without getting lost.
             </p>
 
-            <div className="hero-buttons">
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+
               <a
-                href="https://wa.me/254715024923?text=Habari%20Pin%20Mtaani!%20I%20would%20like%20to%20get%20my%20apartment%20or%20business%20pinned%20on%20Google%20Maps."
+                href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="button button-primary"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-600 px-7 py-4 font-bold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-emerald-700"
               >
-                <MessageCircle size={19} />
+                <MessageCircle size={20} />
                 Book via WhatsApp
               </a>
 
-              <button
-                onClick={() => scrollTo("services")}
-                className="button button-outline"
+              <a
+                href="#services"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-7 py-4 font-bold text-slate-800 transition hover:border-emerald-500 hover:text-emerald-700"
               >
-                View Packages <ArrowRight size={17} />
-              </button>
+                View Packages <ArrowRight size={18} />
+              </a>
+
             </div>
 
-            <div className="hero-trust">
-              <span><Check size={15} /> Accurate locations</span>
-              <span><Check size={15} /> Easy navigation</span>
-              <span><Check size={15} /> Local expertise</span>
+            <div className="mt-8 flex flex-wrap gap-5 text-sm font-medium text-slate-600">
+              <span className="flex items-center gap-2">
+                <CheckCircle2 className="text-emerald-600" size={18} />
+                Accurate gate locations
+              </span>
+              <span className="flex items-center gap-2">
+                <CheckCircle2 className="text-emerald-600" size={18} />
+                Kenya-wide support
+              </span>
             </div>
           </div>
 
-          <div className="hero-visual">
-            <div className="image-card">
-              <img
-                src="/images/before-after-pin.png"
-                alt="Before and after comparison showing how Pin Mtaani helps riders find the correct apartment gate."
-              />
-              <div className="image-caption">
-                <MapPin size={21} />
-                <div>
-                  <strong>No more lost riders</strong>
-                  <span>Verified entrance & access roads mapped.</span>
-                </div>
-                <ShieldCheck size={25} />
+          <div className="rounded-3xl border border-slate-200 bg-white p-3 shadow-xl shadow-slate-200/60">
+            <img
+              src="/images/before-after-pin.png"
+              alt="Before and after apartment entrance Google Maps pinning"
+              className="h-auto w-full rounded-2xl object-contain"
+            />
+
+            <div className="flex items-center gap-3 px-4 py-5">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+                <Navigation size={23} />
+              </span>
+              <div>
+                <p className="font-bold text-slate-900">
+                  No more lost riders
+                </p>
+                <p className="text-sm text-slate-500">
+                  Verified entrance and access roads mapped.
+                </p>
               </div>
             </div>
-            <div className="floating-label">
-              <span className="floating-icon"><Check size={18} /></span>
-              Accurate entrance pinning
-            </div>
           </div>
-        </div>
-      </section>
 
-      {/* TRUST STRIP */}
-      <section className="trust-strip">
-        <div className="container trust-grid">
-          <div><MapPinned /><span>Accurate Gate Pins</span></div>
-          <div><Navigation /><span>Access Road Mapping</span></div>
-          <div><Building2 /><span>Business Visibility</span></div>
-          <div><ShieldCheck /><span>Professional Support</span></div>
         </div>
       </section>
 
       {/* PROOF */}
-      <section className="section proof-section" id="proof">
-        <div className="container">
-          <div className="section-heading">
-            <span className="eyebrow">WHY PIN MTAANI?</span>
-            <h2>Make it easier for people to find you.</h2>
-            <p>
-              The right location makes every visit, delivery and
-              customer journey easier.
+
+      <section id="proof" className="mx-auto max-w-7xl px-5 py-20">
+
+        <div className="mx-auto mb-14 max-w-2xl text-center">
+          <p className="font-bold uppercase tracking-widest text-emerald-600">
+            Why Pin Mtaani
+          </p>
+
+          <h2 className="mt-3 text-3xl font-black md:text-4xl">
+            Helping People Find the Right Doorstep
+          </h2>
+
+          <p className="mt-5 leading-7 text-slate-600">
+            From residential gates to business premises, accurate location
+            information makes finding you easier.
+          </p>
+        </div>
+
+        <div className="grid items-center gap-10 md:grid-cols-2">
+
+          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white p-3 shadow-lg">
+            <img
+              src="/images/before-after-pin.png"
+              alt="Apartment and residential estate entrance pinning example"
+              className="h-auto w-full rounded-2xl object-contain"
+            />
+          </div>
+
+          <div>
+            <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
+              <Building2 size={29} />
+            </div>
+
+            <h3 className="text-2xl font-black">
+              Apartments, Gates & Residential Estates
+            </h3>
+
+            <p className="mt-5 leading-8 text-slate-600">
+              Help Uber, Bolt and Glovo riders, visiting tenants and
+              delivery drivers find the correct gate instead of stopping
+              at the wrong junction or entrance.
             </p>
+
+            <ul className="mt-6 space-y-3">
+              {[
+                "Accurate main gate location",
+                "Access roads and nearby junctions",
+                "Clear entrance identification",
+                "Easier directions for visitors and deliveries",
+              ].map((item) => (
+                <li key={item} className="flex items-center gap-3">
+                  <CheckCircle2 className="shrink-0 text-emerald-600" size={19} />
+                  <span className="text-slate-700">{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div className="proof-grid">
-            <article className="proof-card">
-              <div className="proof-image">
-                <img
-                  src="/images/before-after-pin.png"
-                  alt="Apartment entrance before and after accurate Google Maps pinning."
-                />
-              </div>
-              <div className="proof-body">
-                <span className="proof-number">01 / RESIDENTIAL</span>
-                <h3>Apartments, Gates & Residential Estates</h3>
-                <p>
-                  Stop wrong-junction delays and help visitors,
-                  tenants and delivery riders reach the correct entrance.
-                </p>
-                <ul className="check-list">
-                  <li><Check /> Accurate apartment gate locations</li>
-                  <li><Check /> Easier Uber and Bolt navigation</li>
-                  <li><Check /> Better Glovo and delivery access</li>
-                  <li><Check /> Clear access roads and landmarks</li>
-                </ul>
-              </div>
-            </article>
+        </div>
 
-            <article className="proof-card">
-              <div className="proof-image">
-                <img
-                  src="/images/business-profile-demo.png"
-                  alt="Demonstration of a Google Maps business profile for Mtaa Care Pharmacy and Clinic."
-                />
-              </div>
-              <div className="proof-body">
-                <span className="proof-number">02 / BUSINESS</span>
-                <h3>Local Businesses, Clinics & Offices</h3>
-                <p>
-                  Help customers discover your business through
-                  Google Search and Google Maps.
-                </p>
-                <ul className="check-list">
-                  <li><Check /> Direct Call buttons</li>
-                  <li><Check /> Google Maps Directions</li>
-                  <li><Check /> WhatsApp click-to-chat</li>
-                  <li><Check /> Business information optimization</li>
-                </ul>
-              </div>
-            </article>
+        <div className="mt-20 grid items-center gap-10 md:grid-cols-2">
+
+          <div className="order-2 md:order-1">
+            <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
+              <Globe size={29} />
+            </div>
+
+            <h3 className="text-2xl font-black">
+              Local Businesses, Clinics, Salons & Offices
+            </h3>
+
+            <p className="mt-5 leading-8 text-slate-600">
+              Help customers discover your business through accurate
+              Google Business Profile information and useful contact
+              options.
+            </p>
+
+            <ul className="mt-6 space-y-4">
+              {[
+                ["Call", "Customers can contact your business directly."],
+                ["Directions", "Visitors can navigate to your location."],
+                ["WhatsApp", "Eligible profiles can offer direct messaging."],
+              ].map(([title, description]) => (
+                <li key={title} className="flex items-start gap-3">
+                  <CheckCircle2 className="mt-1 shrink-0 text-emerald-600" size={19} />
+                  <span>
+                    <strong>{title}:</strong>{" "}
+                    <span className="text-slate-600">{description}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
+
+          <div className="order-1 overflow-hidden rounded-3xl border border-slate-200 bg-white p-3 shadow-lg md:order-2">
+            <img
+              src="/images/business-profile-demo.png"
+              alt="Demonstration of a verified Google Maps business profile"
+              className="h-auto w-full rounded-2xl object-contain"
+            />
+          </div>
+
         </div>
       </section>
 
-      {/* SERVICES */}
-      <section className="section services-section" id="services">
-        <div className="container">
-          <div className="section-heading">
-            <span className="eyebrow">OUR SERVICES</span>
-            <h2>Simple packages. Better visibility.</h2>
-            <p>
-              Choose the service that matches your apartment,
-              estate or business needs.
+      {/* PACKAGES */}
+
+      <section id="services" className="bg-slate-50 py-24">
+
+        <div className="mx-auto max-w-7xl px-5">
+
+          <div className="mx-auto mb-14 max-w-2xl text-center">
+            <p className="font-bold uppercase tracking-widest text-emerald-600">
+              Our Packages
+            </p>
+
+            <h2 className="mt-3 text-3xl font-black md:text-4xl">
+              Simple, Transparent Pricing
+            </h2>
+
+            <p className="mt-5 leading-7 text-slate-600">
+              Choose a package that matches your property or business needs.
             </p>
           </div>
 
-          <div className="pricing-grid">
-            {packages.map((item) => {
-              const Icon = item.icon;
+          <div className="grid items-stretch gap-7 md:grid-cols-3">
 
-              return (
-                <article
-                  key={item.id}
-                  className={`pricing-card ${item.popular ? "popular-card" : ""}`}
+            {packages.map((pkg) => (
+              <div
+                key={pkg.name}
+                className={`relative flex flex-col rounded-3xl border bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-xl ${
+                  pkg.popular
+                    ? "border-emerald-500 ring-2 ring-emerald-100"
+                    : "border-slate-200"
+                }`}
+              >
+
+                {pkg.popular && (
+                  <span className="absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-emerald-600 px-5 py-2 text-xs font-black text-white">
+                    MOST POPULAR
+                  </span>
+                )}
+
+                <h3 className="text-xl font-black">{pkg.name}</h3>
+
+                <p className="mt-3 min-h-14 text-sm leading-6 text-slate-500">
+                  {pkg.description}
+                </p>
+
+                <div className="my-7 border-y border-slate-100 py-6">
+                  <p className="text-3xl font-black text-emerald-700">
+                    {pkg.price}
+                  </p>
+                  <p className="mt-1 text-sm text-slate-500">{pkg.period}</p>
+                </div>
+
+                <ul className="flex-1 space-y-4">
+                  {pkg.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-3 text-sm">
+                      <CheckCircle2
+                        size={19}
+                        className="mt-0.5 shrink-0 text-emerald-600"
+                      />
+                      <span className="leading-6 text-slate-600">
+                        {feature}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                <button
+                  onClick={() => scrollToBooking(pkg.name)}
+                  className={`mt-9 w-full rounded-full py-4 font-bold transition ${
+                    pkg.popular
+                      ? "bg-emerald-600 text-white hover:bg-emerald-700"
+                      : "border border-emerald-600 text-emerald-700 hover:bg-emerald-50"
+                  }`}
                 >
-                  {item.popular && (
-                    <div className="popular-badge">MOST POPULAR</div>
-                  )}
+                  Get Started <ArrowRight className="ml-2 inline" size={18} />
+                </button>
 
-                  <div className="package-icon"><Icon size={26} /></div>
+              </div>
+            ))}
 
-                  <h3>{item.name}</h3>
-                  <p className="package-description">{item.description}</p>
-
-                  <div className="price">
-                    {item.price}
-                    <span>{item.frequency}</span>
-                  </div>
-
-                  <div className="package-divider" />
-
-                  <ul className="check-list package-features">
-                    {item.features.map((feature) => (
-                      <li key={feature}><Check /> {feature}</li>
-                    ))}
-                  </ul>
-
-                  <button
-                    className={`button ${item.popular ? "button-primary" : "button-outline"} package-button`}
-                    onClick={() => selectPackage(item.id)}
-                  >
-                    Get Started <ArrowRight size={17} />
-                  </button>
-                </article>
-              );
-            })}
           </div>
-          <p className="pricing-note">
-            All prices are in Kenyan Shillings (KES). Confirm service
-            eligibility and details before payment.
-          </p>
         </div>
       </section>
 
       {/* HOW IT WORKS */}
-      <section className="section process-section" id="how-it-works">
-        <div className="container">
-          <div className="section-heading">
-            <span className="eyebrow">HOW IT WORKS</span>
-            <h2>Get pinned in three simple steps.</h2>
-            <p>We make getting your location on the map straightforward.</p>
-          </div>
 
-          <div className="process-grid">
-            <article className="process-card">
-              <div className="step-number">01</div>
-              <div className="process-icon"><MessageCircle /></div>
-              <h3>Share Your Location</h3>
-              <p>
-                Send your current location pin and your property
-                or business name through WhatsApp.
-              </p>
-            </article>
+      <section id="how-it-works" className="mx-auto max-w-7xl px-5 py-24">
 
-            <article className="process-card">
-              <div className="step-number">02</div>
-              <div className="process-icon"><MapPinned /></div>
-              <h3>Verification & Mapping</h3>
-              <p>
-                We identify the correct entrance, map access routes
-                and prepare clear gate or signage photos.
-              </p>
-            </article>
+        <div className="mx-auto mb-14 max-w-2xl text-center">
+          <p className="font-bold uppercase tracking-widest text-emerald-600">
+            Easy Process
+          </p>
 
-            <article className="process-card">
-              <div className="step-number">03</div>
-              <div className="process-icon"><Navigation /></div>
-              <h3>Go Live & Get Found</h3>
-              <p>
-                Once published and available, visitors, clients
-                and delivery riders can navigate to your location.
+          <h2 className="mt-3 text-3xl font-black md:text-4xl">
+            How It Works
+          </h2>
+        </div>
+
+        <div className="grid gap-8 md:grid-cols-3">
+
+          {[
+            {
+              number: "01",
+              title: "Share Your Location",
+              description:
+                "Send your current location pin and property or business name via WhatsApp.",
+              icon: <MapPin size={29} />,
+            },
+            {
+              number: "02",
+              title: "Verification & Mapping",
+              description:
+                "We assess the location, map the entrance and access routes, and prepare clear signage or gate photos.",
+              icon: <ShieldCheck size={29} />,
+            },
+            {
+              number: "03",
+              title: "Go Live & Get Found",
+              description:
+                "Once published and approved, riders, clients and tenants can navigate more easily to your doorstep.",
+              icon: <Navigation size={29} />,
+            },
+          ].map((step) => (
+            <div
+              key={step.number}
+              className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-4xl font-black text-emerald-100">
+                  {step.number}
+                </span>
+                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
+                  {step.icon}
+                </span>
+              </div>
+
+              <h3 className="mt-7 text-xl font-black">{step.title}</h3>
+
+              <p className="mt-4 leading-7 text-slate-600">
+                {step.description}
               </p>
-            </article>
-          </div>
+            </div>
+          ))}
+
         </div>
       </section>
 
-      {/* BOOKING FORM */}
-      <section className="section booking-section" id="book">
-        <div className="container booking-grid">
-          <div className="booking-content">
-            <span className="eyebrow">LET'S GET YOU PINNED</span>
-            <h2>Your location deserves to be found.</h2>
-            <p>
-              Tell us about your apartment or business. Submit
-              your booking and our team will continue the conversation
-              with you on WhatsApp.
+      {/* BOOKING */}
+
+      <section id="book" className="bg-emerald-50 py-24">
+
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 md:grid-cols-2">
+
+          <div>
+            <p className="font-bold uppercase tracking-widest text-emerald-700">
+              Let's Get Started
             </p>
 
-            <div className="booking-benefit">
-              <span><Check /></span>
-              <div>
-                <strong>Simple booking process</strong>
-                <p>Share your details in just a few steps.</p>
-              </div>
-            </div>
+            <h2 className="mt-3 text-3xl font-black md:text-5xl">
+              Ready to Put Your Location on the Map?
+            </h2>
 
-            <div className="booking-benefit">
-              <span><ShieldCheck /></span>
-              <div>
-                <strong>Clear service information</strong>
-                <p>Confirm the service and payment before proceeding.</p>
-              </div>
-            </div>
+            <p className="mt-6 max-w-lg leading-8 text-slate-600">
+              Tell us about your apartment or business. Complete the
+              booking form and send your details directly to our WhatsApp.
+              We will guide you through the next steps.
+            </p>
 
-            <div className="booking-benefit">
-              <span><Clock /></span>
-              <div>
-                <strong>Personal assistance</strong>
-                <p>Speak directly with our team.</p>
+            <div className="mt-9 space-y-5">
+
+              <div className="flex items-center gap-4">
+                <span className="rounded-xl bg-white p-3 text-emerald-700 shadow-sm">
+                  <MessageCircle size={24} />
+                </span>
+                <div>
+                  <p className="font-bold">Direct WhatsApp booking</p>
+                  <p className="text-sm text-slate-500">
+                    Send your enquiry straight to our team.
+                  </p>
+                </div>
               </div>
+
+              <div className="flex items-center gap-4">
+                <span className="rounded-xl bg-white p-3 text-emerald-700 shadow-sm">
+                  <Phone size={24} />
+                </span>
+                <div>
+                  <p className="font-bold">0715 024 923</p>
+                  <p className="text-sm text-slate-500">
+                    Call or WhatsApp Pin Mtaani.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-4">
+                <span className="rounded-xl bg-white p-3 text-emerald-700 shadow-sm">
+                  <MapPin size={24} />
+                </span>
+                <div>
+                  <p className="font-bold">Serving Kenya</p>
+                  <p className="text-sm text-slate-500">
+                    Ruiru, Nairobi, Kiambu and beyond.
+                  </p>
+                </div>
+              </div>
+
             </div>
           </div>
 
-          <div className="booking-card">
-            <div className="form-heading">
-              <h3>Book Your Pin</h3>
-              <p>Fill in your details to get started.</p>
-            </div>
+          <form
+            onSubmit={submitBooking}
+            className="rounded-3xl border border-slate-200 bg-white p-7 shadow-xl md:p-9"
+          >
 
-            <form onSubmit={submitBooking}>
-              <label htmlFor="name">Your Name</label>
-              <input
-                id="name"
-                name="name"
-                type="text"
-                placeholder="Enter your full name"
-                required
-              />
+            <h3 className="text-2xl font-black">
+              Book Your Pin
+            </h3>
 
-              <label htmlFor="phone">Phone Number</label>
-              <input
-                id="phone"
-                name="phone"
-                type="tel"
-                placeholder="07XX XXX XXX"
-                pattern="[0-9+ ()-]{9,16}"
-                required
-              />
+            <p className="mb-7 mt-2 text-sm text-slate-500">
+              Fill in your details to continue on WhatsApp.
+            </p>
 
-              <label htmlFor="property">Apartment or Business Name</label>
-              <input
-                id="property"
-                name="property"
-                type="text"
-                placeholder="Enter property or business name"
-                required
-              />
+            <div className="space-y-5">
 
-              <label htmlFor="area">Estate / Area</label>
-              <input
-                id="area"
-                name="area"
-                type="text"
-                placeholder="e.g. Ruiru, Kamakis, Kiambu"
-                required
-              />
+              <div>
+                <label htmlFor="name" className="mb-2 block text-sm font-bold">
+                  Your Name
+                </label>
+                <input
+                  id="name"
+                  required
+                  autoComplete="name"
+                  value={form.name}
+                  onChange={(e) =>
+                    setForm({ ...form, name: e.target.value })
+                  }
+                  placeholder="Enter your full name"
+                  className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+                />
+              </div>
 
-              <label htmlFor="package">Select Package</label>
-              <div className="select-wrapper">
+              <div>
+                <label htmlFor="phone" className="mb-2 block text-sm font-bold">
+                  Phone Number
+                </label>
+                <input
+                  id="phone"
+                  type="tel"
+                  required
+                  autoComplete="tel"
+                  value={form.phone}
+                  onChange={(e) =>
+                    setForm({ ...form, phone: e.target.value })
+                  }
+                  placeholder="07XX XXX XXX"
+                  className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="business" className="mb-2 block text-sm font-bold">
+                  Apartment or Business Name
+                </label>
+                <input
+                  id="business"
+                  required
+                  value={form.business}
+                  onChange={(e) =>
+                    setForm({ ...form, business: e.target.value })
+                  }
+                  placeholder="Enter apartment or business name"
+                  className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="location" className="mb-2 block text-sm font-bold">
+                  Estate / Area
+                </label>
+                <input
+                  id="location"
+                  required
+                  value={form.location}
+                  onChange={(e) =>
+                    setForm({ ...form, location: e.target.value })
+                  }
+                  placeholder="Ruiru, Kamakis, Kahawa Sukari..."
+                  className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="package" className="mb-2 block text-sm font-bold">
+                  Select Package
+                </label>
                 <select
                   id="package"
-                  name="package"
                   value={selectedPackage}
-                  onChange={(event) => setSelectedPackage(event.target.value)}
-                  required
+                  onChange={(e) => setSelectedPackage(e.target.value)}
+                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-emerald-500"
                 >
-                  {packages.map((item) => (
-                    <option key={item.id} value={item.id}>
-                      {item.name} ({item.price}{item.id === "monthly" ? "/mo" : ""})
+                  {packages.map((pkg) => (
+                    <option key={pkg.name} value={pkg.name}>
+                      {pkg.name} ({pkg.price}{pkg.period === "Per Month" ? "/mo" : ""})
                     </option>
                   ))}
                 </select>
-                <ChevronDown size={18} />
               </div>
 
-              <button type="submit" className="button button-primary submit-button">
-                <MessageCircle size={19} />
+              <button
+                type="submit"
+                className="flex w-full items-center justify-center gap-3 rounded-full bg-emerald-600 py-4 font-bold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-emerald-700"
+              >
+                <MessageCircle size={21} />
                 Send Booking on WhatsApp
               </button>
 
-              <p className="payment-note">
-                <ShieldCheck size={15} />
+              <p className="text-center text-xs leading-5 text-slate-400">
                 Pay conveniently via M-PESA upon confirmation.
               </p>
-            </form>
-          </div>
+
+            </div>
+          </form>
+
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="section faq-section" id="faq">
-        <div className="container faq-container">
-          <div className="section-heading">
-            <span className="eyebrow">GOT QUESTIONS?</span>
-            <h2>Frequently asked questions.</h2>
-            <p>Everything you need to know before booking.</p>
-          </div>
 
-          <div className="faq-list">
-            {faqs.map((faq, index) => (
-              <article className="faq-item" key={faq.question}>
-                <button
-                  className="faq-question"
-                  aria-expanded={openFaq === index}
-                  onClick={() =>
-                    setOpenFaq(openFaq === index ? null : index)
-                  }
-                >
-                  <span>{faq.question}</span>
-                  <ChevronDown
-                    className={openFaq === index ? "faq-chevron active" : "faq-chevron"}
-                    size={21}
-                  />
-                </button>
+      <section id="faq" className="mx-auto max-w-4xl px-5 py-24">
 
-                {openFaq === index && (
-                  <div className="faq-answer">
-                    <p>{faq.answer}</p>
-                  </div>
+        <div className="mb-12 text-center">
+          <p className="font-bold uppercase tracking-widest text-emerald-600">
+            Have Questions?
+          </p>
+
+          <h2 className="mt-3 text-3xl font-black md:text-4xl">
+            Frequently Asked Questions
+          </h2>
+        </div>
+
+        <div className="space-y-4">
+
+          {faqs.map((faq, index) => (
+            <div
+              key={faq.question}
+              className="overflow-hidden rounded-2xl border border-slate-200 bg-white"
+            >
+
+              <button
+                type="button"
+                aria-expanded={openFaq === index}
+                onClick={() =>
+                  setOpenFaq(openFaq === index ? null : index)
+                }
+                className="flex w-full items-center justify-between gap-5 p-6 text-left font-bold"
+              >
+                {faq.question}
+
+                {openFaq === index ? (
+                  <ChevronUp className="shrink-0 text-emerald-600" />
+                ) : (
+                  <ChevronDown className="shrink-0 text-emerald-600" />
                 )}
-              </article>
-            ))}
-          </div>
+              </button>
+
+              {openFaq === index && (
+                <div className="border-t border-slate-100 bg-slate-50 px-6 py-5 leading-7 text-slate-600">
+                  {faq.answer}
+                </div>
+              )}
+
+            </div>
+          ))}
+
         </div>
       </section>
 
       {/* FINAL CTA */}
-      <section className="final-cta">
-        <div className="container final-cta-content">
-          <div>
-            <span className="eyebrow">YOUR LOCATION. YOUR VISIBILITY.</span>
-            <h2>Stop sending directions. Start sharing your pin.</h2>
-            <p>Let people find the right entrance the first time.</p>
-          </div>
-          <a
-            href="https://wa.me/254715024923?text=Habari%20Pin%20Mtaani!%20I%20want%20to%20get%20started."
-            target="_blank"
-            rel="noopener noreferrer"
-            className="button button-white"
-          >
-            Talk to Us <ArrowRight size={18} />
-          </a>
-        </div>
+
+      <section className="bg-emerald-700 px-5 py-20 text-center text-white">
+
+        <h2 className="text-3xl font-black md:text-4xl">
+          Make Your Location Easier to Find.
+        </h2>
+
+        <p className="mx-auto mt-5 max-w-2xl leading-7 text-emerald-50">
+          Give your customers, visitors and delivery riders a better way
+          to find your apartment or business.
+        </p>
+
+        <button
+          onClick={() => scrollToBooking()}
+          className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 font-bold text-emerald-800 transition hover:bg-emerald-50"
+        >
+          Book Your Pin <ArrowRight size={19} />
+        </button>
+
       </section>
 
       {/* FOOTER */}
-      <footer className="footer">
-        <div className="container footer-grid">
-          <div className="footer-brand">
-            <a href="#" className="brand footer-logo">
-              <span className="brand-icon">
-                <MapPin size={26} fill="currentColor" />
+
+      <footer className="bg-slate-950 px-5 py-14 text-white">
+
+        <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-3">
+
+          <div>
+            <div className="flex items-center gap-3">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-600">
+                <MapPin size={25} />
               </span>
-              <span className="brand-text">
-                <strong>Pin Mtaani</strong>
-                <small>pinmtaani.co.ke</small>
-              </span>
-            </a>
-            <p>
-              Professional Google Maps pinning and Local SEO services
-              helping people and businesses get found across Kenya.
+              <span className="text-2xl font-black">Pin Mtaani</span>
+            </div>
+
+            <p className="mt-5 max-w-sm leading-7 text-slate-400">
+              Professional Google Maps pinning and local SEO services
+              helping apartments and businesses become easier to find
+              across Kenya.
+            </p>
+
+            <p className="mt-3 text-sm text-slate-500">
+              pinmtaani.co.ke
             </p>
           </div>
 
-          <div className="footer-column">
-            <h4>Quick Links</h4>
-            <a href="#services">Our Services</a>
-            <a href="#proof">Our Work</a>
-            <a href="#how-it-works">How It Works</a>
-            <a href="#faq">FAQs</a>
+          <div>
+            <h4 className="font-bold">Quick Links</h4>
+
+            <div className="mt-5 space-y-3 text-sm text-slate-400">
+              <a href="#home" className="block hover:text-emerald-400">Home</a>
+              <a href="#services" className="block hover:text-emerald-400">Services & Packages</a>
+              <a href="#proof" className="block hover:text-emerald-400">Our Work</a>
+              <a href="#how-it-works" className="block hover:text-emerald-400">How It Works</a>
+              <a href="#faq" className="block hover:text-emerald-400">FAQs</a>
+            </div>
           </div>
 
-          <div className="footer-column">
-            <h4>Coverage Areas</h4>
-            <span>Ruiru</span>
-            <span>Kiambu</span>
-            <span>Nairobi</span>
-            <span>Across Kenya</span>
-          </div>
+          <div>
+            <h4 className="font-bold">Coverage & Contact</h4>
 
-          <div className="footer-column">
-            <h4>Contact Us</h4>
-            <a href="tel:+254715024923">
-              <Phone size={16} /> 0715 024 923
-            </a>
+            <p className="mt-5 leading-7 text-slate-400">
+              Ruiru • Kiambu • Nairobi
+            </p>
+
+            <p className="mt-3 text-slate-400">
+              Serving customers across Kenya.
+            </p>
+
             <a
-              href="https://wa.me/254715024923"
+              href={`https://wa.me/${WHATSAPP_NUMBER}`}
               target="_blank"
               rel="noopener noreferrer"
+              className="mt-5 inline-flex items-center gap-2 font-bold text-emerald-400 hover:text-emerald-300"
             >
-              <MessageCircle size={16} /> WhatsApp Us
+              <MessageCircle size={19} />
+              0715 024 923
             </a>
+
+            <p className="mt-3">
+              <a
+                href="tel:+254715024923"
+                className="text-sm text-slate-400 hover:text-white"
+              >
+                <Phone className="mr-2 inline" size={15} />
+                Call us
+              </a>
+            </p>
           </div>
+
         </div>
 
-        <div className="container footer-bottom">
-          <p>© {new Date().getFullYear()} Pin Mtaani. All rights reserved.</p>
-          <span>Made for better connections across Kenya.</span>
+        <div className="mx-auto mt-12 max-w-7xl border-t border-white/10 pt-7 text-center text-sm text-slate-500">
+          © {new Date().getFullYear()} Pin Mtaani. All rights reserved.
         </div>
+
       </footer>
 
       {/* FLOATING WHATSAPP */}
+
       <a
-        href="https://wa.me/254715024923?text=Habari%20Pin%20Mtaani!%20I%20need%20help%20with%20Google%20Maps%20pinning."
+        href={`https://wa.me/${WHATSAPP_NUMBER}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="floating-whatsapp"
         aria-label="Contact Pin Mtaani on WhatsApp"
+        className="fixed bottom-6 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-600 text-white shadow-2xl transition hover:scale-110 hover:bg-emerald-700"
       >
-        <MessageCircle size={27} />
+        <MessageCircle size={29} />
       </a>
+
     </main>
   );
 }
