@@ -187,163 +187,80 @@ export default function Home() {
 
   return (
     <main className="min-h-screen overflow-hidden bg-white text-slate-900">
-      <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 lg:px-8">
-          <a href="#home" className="flex items-center gap-3" aria-label="Pin Mtaani home">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-lg shadow-emerald-600/20">
-              <MapPin size={25} />
+      <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
+        <div className="mx-auto flex min-h-[68px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+          <a href="#home" className="flex min-w-0 items-center gap-2.5" aria-label="Pin Mtaani home">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center text-emerald-600">
+              <MapPin size={34} strokeWidth={3} fill="currentColor" className="text-emerald-600 [&>circle]:fill-white" />
             </span>
-            <span className="leading-tight">
-              <span className="block text-lg font-extrabold tracking-tight">Pin Mtaani</span>
-              <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">
-                Be easy to find
-              </span>
+            <span className="min-w-0 leading-tight">
+              <span className="block text-[17px] font-extrabold tracking-tight text-slate-900">Pin Mtaani</span>
+              <span className="mt-0.5 block text-[10px] font-medium text-slate-500">pinmtaani.co.ke</span>
             </span>
           </a>
 
-          <nav className="hidden items-center gap-8 text-sm font-semibold text-slate-600 lg:flex">
+          <nav className="hidden items-center gap-7 text-sm font-semibold text-slate-600 lg:flex">
             <a className="transition hover:text-emerald-700" href="#services">Services</a>
-            <a className="transition hover:text-emerald-700" href="#how-it-works">How it works</a>
-            <a className="transition hover:text-emerald-700" href="#pricing">Pricing</a>
-            <a className="transition hover:text-emerald-700" href="#faq">FAQs</a>
+            <a className="transition hover:text-emerald-700" href="#proof">Proof</a>
+            <a className="transition hover:text-emerald-700" href="#how-it-works">How it Works</a>
+            <a className="transition hover:text-emerald-700" href="#faq">FAQ</a>
           </nav>
 
-          <div className="hidden lg:block">
-            <button
-              onClick={() => goToBooking()}
-              className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-600/20 transition hover:-translate-y-0.5 hover:bg-emerald-700"
-            >
-              Get started <ArrowUpRight size={17} />
+          <div className="ml-auto flex shrink-0 items-center gap-2">
+            <button onClick={() => goToBooking()} className="rounded-lg bg-emerald-600 px-3.5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-700 sm:px-5 sm:text-sm">
+              Book Pin
+            </button>
+            <button type="button" onClick={() => setMenuOpen(!menuOpen)} className="rounded-lg p-2 text-slate-700 transition hover:bg-slate-100 lg:hidden" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}>
+              {menuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
-
-          <button
-            type="button"
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="rounded-xl border border-slate-200 p-2.5 text-slate-800 lg:hidden"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-          >
-            {menuOpen ? <X size={21} /> : <Menu size={21} />}
-          </button>
         </div>
-
         {menuOpen && (
-          <div className="border-t border-slate-100 bg-white px-5 py-5 shadow-xl lg:hidden">
+          <div className="border-t border-slate-100 bg-white px-5 py-4 shadow-lg lg:hidden">
             <nav className="flex flex-col gap-1 text-sm font-semibold text-slate-700">
-              {[
-                ["Services", "#services"],
-                ["How it works", "#how-it-works"],
-                ["Pricing", "#pricing"],
-                ["FAQs", "#faq"],
-              ].map(([label, href]) => (
-                <a
-                  key={href}
-                  href={href}
-                  onClick={() => setMenuOpen(false)}
-                  className="rounded-xl px-3 py-3 hover:bg-emerald-50 hover:text-emerald-700"
-                >
-                  {label}
-                </a>
+              {[[ "Services", "#services" ], [ "Proof", "#proof" ], [ "How it Works", "#how-it-works" ], [ "FAQ", "#faq" ]].map(([label, href]) => (
+                <a key={href} href={href} onClick={() => setMenuOpen(false)} className="rounded-lg px-3 py-3 hover:bg-emerald-50 hover:text-emerald-700">{label}</a>
               ))}
-              <button
-                onClick={() => goToBooking()}
-                className="mt-2 rounded-full bg-emerald-600 px-5 py-3.5 font-bold text-white"
-              >
-                Get started on WhatsApp
-              </button>
+              <button onClick={() => goToBooking()} className="mt-2 rounded-lg bg-emerald-600 px-5 py-3 font-bold text-white">Book Pin</button>
             </nav>
           </div>
         )}
       </header>
 
-      <section id="home" className="relative isolate overflow-hidden bg-slate-950 text-white">
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_78%_22%,rgba(16,185,129,0.24),transparent_32%),radial-gradient(circle_at_8%_90%,rgba(14,165,233,0.12),transparent_30%)]" />
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:py-20 lg:grid-cols-[1.02fr_0.98fr] lg:px-8 lg:py-24">
-          <div>
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-300/25 bg-emerald-300/10 px-4 py-2 text-xs font-bold text-emerald-200">
-              <span className="h-2 w-2 rounded-full bg-emerald-400" />
-              LOCATION MAPPING & LOCAL VISIBILITY
+      <section id="home" className="relative overflow-hidden bg-gradient-to-b from-white via-white to-emerald-50/70">
+        <div className="mx-auto grid max-w-7xl items-center gap-7 px-4 pb-9 pt-7 sm:px-6 sm:pb-14 sm:pt-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12 lg:px-8 lg:py-16">
+          <div className="max-w-2xl">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-[11px] font-semibold text-emerald-800 sm:mb-5 sm:text-xs">
+              <MapPin size={13} fill="currentColor" />
+              Serving Ruiru, Nairobi &amp; Kiambu
             </div>
-            <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.12] tracking-tight sm:text-5xl lg:text-[3.65rem]">
-              Help people find your{" "}
-              <span className="text-emerald-400">exact location.</span>
+            <h1 className="max-w-[620px] text-[32px] font-extrabold leading-[1.13] tracking-[-1.25px] text-slate-950 sm:text-4xl sm:tracking-[-1.8px] lg:text-[48px]">
+              Get Your Apartment or Business on Google Maps
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">
-              From apartment gates to business premises, Pin Mtaani helps make your place easier to find on Google Maps.
+            <p className="mt-3 max-w-xl text-[14px] leading-[1.7] text-slate-700 sm:mt-4 sm:text-base">
+              Accurate gate pinning &amp; local SEO so delivery riders, taxis, and clients find your exact doorstep without getting lost.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a
-                href={whatsappLink("Hello Pin Mtaani! I would like help making my location easier to find on Google Maps.")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-500 px-7 py-4 text-sm font-extrabold text-white shadow-xl shadow-emerald-500/20 transition hover:-translate-y-0.5 hover:bg-emerald-400"
-              >
-                <MessageCircle size={19} /> Talk to us on WhatsApp
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 sm:mt-6">
+              <a href={whatsappLink("Hello Pin Mtaani! I would like to book a Google Maps pin for my apartment or business.")} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-[13px] font-bold text-white shadow-lg shadow-emerald-700/15 transition hover:-translate-y-0.5 hover:bg-emerald-700 sm:px-5">
+                <MessageCircle size={17} /> Book via WhatsApp
               </a>
-              <a
-                href="#pricing"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-7 py-4 text-sm font-bold text-white transition hover:bg-white/10"
-              >
-                Explore our services <ArrowRight size={18} />
+              <a href="#pricing" className="inline-flex items-center gap-1.5 text-[13px] font-bold text-emerald-800 transition hover:text-emerald-950">
+                View Packages <ArrowRight size={16} />
               </a>
-            </div>
-            <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-xs font-semibold text-slate-300">
-              <span className="flex items-center gap-2"><Check className="text-emerald-400" size={16} /> Apartment & estate locations</span>
-              <span className="flex items-center gap-2"><Check className="text-emerald-400" size={16} /> Business visibility support</span>
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-xl">
-            <div className="absolute -inset-5 rounded-[2.5rem] bg-emerald-400/10 blur-2xl" />
-            <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white p-3 shadow-2xl shadow-black/30">
-              <img
-                src="/images/before-after-pin.png"
-                alt="Example of improving an apartment entrance location pin"
-                className="aspect-[5/4] w-full rounded-[1.4rem] object-cover"
-              />
-              <div className="flex items-center justify-between gap-4 px-3 py-4 sm:px-4">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700">
-                    <Navigation size={22} />
-                  </span>
-                  <span>
-                    <span className="block text-sm font-extrabold text-slate-900">The right gate. The right place.</span>
-                    <span className="mt-1 block text-xs text-slate-500">Clearer directions for visitors and riders.</span>
-                  </span>
+          <div className="relative mx-auto w-full max-w-[620px] lg:mt-1">
+            <div className="overflow-hidden rounded-[22px] border border-slate-200 bg-white p-2.5 shadow-[0_18px_45px_rgba(15,23,42,0.12)] sm:p-3">
+              <div className="relative overflow-hidden rounded-[15px] bg-emerald-50">
+                <img src="/images/image_37484281.jpg" alt="Illustration showing an apartment gate accurately pinned on a map" className="h-[205px] w-full object-cover object-[78%_center] sm:h-[285px] lg:h-[330px]" />
+                <div className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-100 bg-white/95 px-3 py-2 text-[10px] font-bold text-slate-800 shadow-md sm:left-4 sm:top-4 sm:text-xs">
+                  <BadgeCheck size={15} className="text-emerald-600" /> Gate Pinned: Sunrise Gardens Apartments
                 </div>
-                <BadgeCheck className="shrink-0 text-emerald-600" size={25} />
               </div>
-            </div>
-            <div className="absolute -bottom-5 -left-3 hidden items-center gap-3 rounded-2xl border border-slate-100 bg-white px-4 py-3 text-slate-900 shadow-xl sm:flex">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 text-white"><MapPin size={20} /></span>
-              <span><span className="block text-xs font-extrabold">Find your way</span><span className="block text-[10px] text-slate-500">Pin Mtaani location support</span></span>
+              <p className="px-2 pb-1 pt-3 text-center text-[11px] font-medium text-slate-600 sm:text-xs">No more lost riders • Verified entrance</p>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="border-b border-slate-100 bg-white">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-5 px-5 py-7 sm:grid-cols-4 lg:px-8">
-          {[
-            ["Apartments", "Clearer entrance locations", Building2],
-            ["Businesses", "Better local presence", Store],
-            ["Easy process", "Friendly guided support", ShieldCheck],
-            ["Kenya-wide", "Remote support available", Navigation],
-          ].map(([title, description, Icon]) => {
-            const FeatureIcon = Icon as typeof MapPin;
-            return (
-              <div key={title as string} className="flex items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
-                  <FeatureIcon size={19} />
-                </span>
-                <span>
-                  <span className="block text-xs font-extrabold text-slate-900 sm:text-sm">{title as string}</span>
-                  <span className="mt-1 block text-[10px] leading-4 text-slate-500 sm:text-xs">{description as string}</span>
-                </span>
-              </div>
-            );
-          })}
         </div>
       </section>
 
