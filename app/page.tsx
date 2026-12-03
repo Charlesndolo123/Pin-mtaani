@@ -270,25 +270,19 @@ export default function Home() {
             <h2 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">Our Services</h2>
           </div>
           <div className="grid gap-6 md:grid-cols-2">
-            <article className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
-              <div className="grid h-48 place-items-center bg-emerald-50 p-6">
-                <div className="relative flex h-32 w-full max-w-sm items-center justify-center overflow-hidden rounded-2xl border border-emerald-100 bg-white">
-                  <div className="absolute inset-0 opacity-60" style={{ backgroundImage: "linear-gradient(30deg, transparent 46%, #d1fae5 47%, #d1fae5 50%, transparent 51%), linear-gradient(120deg, transparent 46%, #d1fae5 47%, #d1fae5 50%, transparent 51%)", backgroundSize: "54px 54px" }} />
-                  <div className="relative flex items-center gap-3 rounded-2xl border border-slate-100 bg-white px-5 py-3 shadow-lg">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-600 text-white"><Building2 size={23} /></span>
-                    <span><span className="block text-sm font-extrabold text-slate-900">Apartment entrance</span><span className="block text-xs text-slate-500">Help visitors reach the right gate</span></span>
+            <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+              <div className="flex items-start gap-3">
+                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700"><MapPin size={20} /></span>
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-base font-extrabold leading-snug text-slate-950 sm:text-lg">Apartment &amp; Estate Pin</h3>
+                  <ul className="mt-3 space-y-2 text-[13px] leading-5 text-slate-700">
+                    {["Exact entrance coordinates", "Access road mapped", "Entrance photos added"].map((item) => <li key={item} className="flex items-center gap-2"><Check size={15} className="shrink-0 text-emerald-700" />{item}</li>)}
+                  </ul>
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+                    <p className="text-xl font-extrabold tracking-tight text-emerald-700">KES 2,500</p>
+                    <button onClick={() => goToBooking(packages[0].name)} className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-emerald-700">Get Started <ArrowRight size={15} /></button>
                   </div>
-                  <MapPin className="absolute right-8 top-5 text-emerald-600" size={25} />
                 </div>
-              </div>
-              <div className="p-7 sm:p-8">
-                <p className="text-xs font-extrabold uppercase tracking-widest text-emerald-700">For property managers</p>
-                <h3 className="mt-2 text-xl font-extrabold text-slate-950">Apartments & residential estates</h3>
-                <p className="mt-3 text-sm leading-7 text-slate-600">Help tenants, guests, taxis and delivery riders identify the correct entrance instead of getting stranded at the wrong junction.</p>
-                <ul className="mt-5 space-y-2.5 text-sm text-slate-700">
-                  {["Main gate and entrance pin support", "Access roads and nearby junctions", "Clearer directions for deliveries and visitors"].map((item) => <li key={item} className="flex gap-2"><Check size={17} className="mt-0.5 shrink-0 text-emerald-600" />{item}</li>)}
-                </ul>
-                <button onClick={() => goToBooking(packages[0].name)} className="mt-7 inline-flex items-center gap-2 text-sm font-extrabold text-emerald-700 hover:text-emerald-800">Enquire about apartment pinning <ArrowRight size={17} /></button>
               </div>
             </article>
 
