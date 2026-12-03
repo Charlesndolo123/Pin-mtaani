@@ -266,12 +266,8 @@ export default function Home() {
 
       <section id="services" className="bg-slate-50 px-5 py-16 sm:py-20 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto mb-11 max-w-2xl text-center">
-            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-700">What we help with</p>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">Make your place easier to discover</h2>
-            <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-base">
-              Practical location and visibility support for the places people need to reach.
-            </p>
+          <div className="mb-7 max-w-2xl text-left">
+            <h2 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">Our Services</h2>
           </div>
           <div className="grid gap-6 md:grid-cols-2">
             <article className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
