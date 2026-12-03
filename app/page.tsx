@@ -264,7 +264,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="services" className="bg-slate-50 px-5 py-16 sm:py-20 lg:px-8">
+      <section id="services" className="bg-white px-5 py-8 sm:py-12 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="mb-7 max-w-2xl text-left">
             <h2 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">Our Services</h2>
