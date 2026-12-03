@@ -1,4 +1,3 @@
-
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
@@ -7,38 +6,38 @@ const siteUrl = "https://pinmtaani.co.ke";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Pin Mtaani | Google Maps Pinning & Local SEO Kenya",
+    default: "Pin Mtaani | Get Your Apartment or Business on Google Maps",
     template: "%s | Pin Mtaani",
   },
   description:
-    "Professional Google Maps pinning, apartment gate mapping and Google Business Profile services in Ruiru, Nairobi and Kiambu, Kenya.",
+    "Pin Mtaani helps apartments, residential estates and local businesses get accurately located on Google Maps. Serving Ruiru, Nairobi and Kiambu.",
   applicationName: "Pin Mtaani",
   keywords: [
     "Google Maps pinning Kenya",
+    "apartment pinning Ruiru",
     "Google Maps business listing",
-    "Apartment gate pinning",
     "Google Business Profile Kenya",
-    "Local SEO Ruiru",
-    "Google Maps Ruiru",
-    "Business listing Nairobi",
-    "Kiambu local SEO",
+    "local SEO Nairobi",
+    "estate mapping Kiambu",
+    "business location on Google Maps",
   ],
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Pin Mtaani | Get Found on Google Maps",
-    description:
-      "Get your apartment, estate or business accurately pinned on Google Maps.",
+    type: "website",
+    locale: "en_KE",
     url: siteUrl,
     siteName: "Pin Mtaani",
-    locale: "en_KE",
-    type: "website",
+    title: "Pin Mtaani | Get Found on Google Maps",
+    description:
+      "Accurate apartment gate pinning and local business visibility in Ruiru, Nairobi and Kiambu.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pin Mtaani",
-    description: "Professional Google Maps pinning and Local SEO in Kenya.",
+    title: "Pin Mtaani | Get Found on Google Maps",
+    description:
+      "Accurate apartment gate pinning and local business visibility in Kenya.",
   },
   robots: {
     index: true,
@@ -52,27 +51,35 @@ export const viewport: Viewport = {
   themeColor: "#059669",
 };
 
-const structuredData = {
+const businessSchema = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
+  "@type": "LocalBusiness",
   name: "Pin Mtaani",
   url: siteUrl,
   description:
-    "Professional Google Maps pinning, apartment gate mapping and local SEO services in Kenya.",
+    "Apartment and estate location pinning, Google Maps setup and local SEO services.",
   telephone: "+254715024923",
-  priceRange: "KES 2500 - KES 4500",
   areaServed: [
-    { "@type": "City", name: "Ruiru" },
-    { "@type": "City", name: "Nairobi" },
-    { "@type": "AdministrativeArea", name: "Kiambu County" },
-    { "@type": "Country", name: "Kenya" },
+    {
+      "@type": "City",
+      name: "Ruiru",
+    },
+    {
+      "@type": "AdministrativeArea",
+      name: "Kiambu County",
+    },
+    {
+      "@type": "City",
+      name: "Nairobi",
+    },
   ],
-  contactPoint: {
-    "@type": "ContactPoint",
-    telephone: "+254715024923",
-    contactType: "customer service",
-    availableLanguage: ["English", "Swahili"],
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "KE",
+    addressRegion: "Kiambu County",
+    addressLocality: "Ruiru",
   },
+  priceRange: "KES 2500-4500",
 };
 
 export default function RootLayout({
@@ -81,15 +88,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-KE">
+    <html lang="en">
       <body>
+        {children}
+
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+            __html: JSON.stringify(businessSchema).replace(/</g, "\\u003c"),
           }}
         />
-        {children}
       </body>
     </html>
   );
