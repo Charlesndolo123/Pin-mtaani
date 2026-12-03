@@ -105,6 +105,9 @@ export default function Home() {
     packages[1].name
   );
 
+  const [mapPlaceName, setMapPlaceName] = useState("");
+  const [mapArea, setMapArea] = useState("");
+
   const [form, setForm] = useState<BookingForm>({
     name: "",
     phone: "",
@@ -131,6 +134,29 @@ export default function Home() {
 
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+
+  function searchGoogleMaps() {
+    const query = [mapPlaceName.trim(), mapArea.trim()].filter(Boolean).join(", ");
+    if (!query) return;
+
+    const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    window.open(mapsUrl, "_blank", "noopener,noreferrer");
+  }
+
+  function requestLocationMapping() {
+    const message = [
+      "Habari Pin Mtaani!",
+      "",
+      "I searched for my location on Google Maps and would like help checking or mapping it.",
+      `Apartment / Estate / Business: ${mapPlaceName.trim() || "Not provided"}`,
+      `Area / Town: ${mapArea.trim() || "Not provided"}`,
+      "",
+      "Please guide me on the next steps.",
+    ].join("\n");
+
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank", "noopener,noreferrer");
   }
 
@@ -298,6 +324,107 @@ export default function Home() {
             </div>
           </div>
 
+        </div>
+      </section>
+
+      {/* FREE GOOGLE MAPS SEARCH */}
+
+      <section id="map-check" className="bg-white px-5 py-20">
+        <div className="mx-auto max-w-4xl">
+          <div className="rounded-3xl border border-slate-200 bg-white p-7 shadow-xl shadow-slate-200/50 md:p-10">
+            <div className="mx-auto mb-8 max-w-2xl text-center">
+              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
+                <Search size={28} />
+              </span>
+              <p className="mt-5 font-bold uppercase tracking-widest text-emerald-600">
+                Free Google Maps Check
+              </p>
+              <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-900 md:text-4xl">
+                Is Your Location on Google Maps?
+              </h2>
+              <p className="mt-4 leading-7 text-slate-600">
+                Search for your apartment, estate or business on Google Maps.
+                Check whether the place and its entrance are easy to find.
+              </p>
+            </div>
+
+            <form
+              onSubmit={(event) => {
+                event.preventDefault();
+                searchGoogleMaps();
+              }}
+              className="space-y-5"
+            >
+              <div>
+                <label htmlFor="map-place-name" className="mb-2 block text-sm font-bold text-slate-800">
+                  Apartment, estate or business name
+                </label>
+                <input
+                  id="map-place-name"
+                  type="text"
+                  required
+                  value={mapPlaceName}
+                  onChange={(event) => setMapPlaceName(event.target.value)}
+                  placeholder="e.g. Greenview Apartments"
+                  className="w-full rounded-xl border border-slate-200 px-4 py-4 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="map-area" className="mb-2 block text-sm font-bold text-slate-800">
+                  Area, town or estate
+                </label>
+                <input
+                  id="map-area"
+                  type="text"
+                  required
+                  value={mapArea}
+                  onChange={(event) => setMapArea(event.target.value)}
+                  placeholder="e.g. Ruiru, Kiambu"
+                  className="w-full rounded-xl border border-slate-200 px-4 py-4 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="flex w-full items-center justify-center gap-3 rounded-full bg-emerald-600 px-6 py-4 font-bold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-emerald-700"
+              >
+                <Search size={20} />
+                Search on Google Maps
+                <ArrowRight size={19} />
+              </button>
+            </form>
+
+            <div className="mt-6 rounded-2xl bg-slate-50 p-5">
+              <div className="flex items-start gap-3">
+                <ShieldCheck className="mt-0.5 shrink-0 text-emerald-600" size={22} />
+                <div>
+                  <p className="font-bold text-slate-900">
+                    Can't find your location or is the entrance pin incorrect?
+                  </p>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">
+                    Google Maps search may show different names or spellings.
+                    If you cannot find the right place, or the pin points to the
+                    wrong gate, contact Pin Mtaani for assistance.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={requestLocationMapping}
+                    className="mt-4 inline-flex items-center gap-2 font-bold text-emerald-700 transition hover:text-emerald-800"
+                  >
+                    <MessageCircle size={19} />
+                    Request Location Mapping
+                    <ArrowRight size={17} />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <p className="mt-5 text-center text-xs leading-5 text-slate-400">
+              Free to use. This opens Google Maps search; it does not automatically
+              verify whether a listing exists.
+            </p>
+          </div>
         </div>
       </section>
 
